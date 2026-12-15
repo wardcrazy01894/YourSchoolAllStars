@@ -272,7 +272,8 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 /** Subscribe to OS-level reduced-motion changes. Module-level (not inline) so the
  *  reference is stable — a fresh function each render would resubscribe forever.
- *  `matchMedia` is absent under jsdom, so every access is optional. */
+ *  `matchMedia` can be absent (old browsers, and jsdom before 31.1), so every
+ *  access is optional. */
 function subscribeReducedMotion(onChange: () => void): () => void {
   const mq = window.matchMedia?.(REDUCED_MOTION_QUERY)
   mq?.addEventListener('change', onChange)
