@@ -27,6 +27,16 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # TypeScript 7 is blocked UPSTREAM: typescript-eslint pins
+      # `peerDependencies.typescript: ">=4.8.4 <6.1.0"`, so `npm ci` fails with
+      # ERESOLVE on a TS 7 PR and it can never go green (#127). Ignored so it
+      # doesn't reopen on every 7.x release. REMOVE once typescript-eslint's
+      # peer range admits TS 7 — check with
+      # `npm view typescript-eslint peerDependencies.typescript`.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
 
   # The workflows pin actions by commit SHA (with a version comment) — Dependabot
   # updates both the SHA and the comment, so the pinning survives.
