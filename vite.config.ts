@@ -43,5 +43,12 @@ export default defineConfig({
     // so the persistence tests need an in-memory Storage shim — see the setup.
     setupFiles: ['./src/test/setup.ts'],
     exclude: [...configDefaults.exclude, '**/.claude/worktrees/**'],
+    // Two minutes a test, not the default five seconds. A limit is here to
+    // stop a test that has hung, never to judge one that is slow: the same
+    // tree runs several times slower on one CI runner than on another, and a
+    // test that passed its pull request must pass again on main and in the
+    // deploy (WhereHePlay lost a deploy to the default on 2026-12-22).
+    testTimeout: 120_000,
+    hookTimeout: 120_000,
   },
 })
