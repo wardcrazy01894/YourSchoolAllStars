@@ -1,3 +1,5 @@
+import { configure } from '@testing-library/react'
+
 // Vitest global setup.
 //
 // jsdom (as wired here) doesn't provide a working `localStorage`: Node 22 ships
@@ -36,3 +38,12 @@ Object.defineProperty(globalThis, 'localStorage', {
   configurable: true,
   writable: true,
 })
+
+// No test may pass or fail on how long it took. Testing Library's `findBy*`
+// and `waitFor` give up after one second by default, which is a verdict on the
+// runner, not on the code: the same tree runs several times slower on one CI
+// runner than on another. A wait that is going to succeed returns as soon as
+// it does, so a long limit costs nothing on a passing run. Kept below the 30 s
+// test limit so a wait that fails reports what it was waiting for.
+export const WAIT_MS = 20_000
+configure({ asyncUtilTimeout: WAIT_MS })
